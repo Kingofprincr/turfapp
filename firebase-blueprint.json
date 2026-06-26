@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered user profiles",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "owner", "admin"] },
+        "joinedDate": { "type": "string" },
+        "isApproved": { "type": "boolean" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "phone", "role", "joinedDate"]
+    },
+    "Turf": {
+      "title": "Turf",
+      "description": "Turf pitch listing",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "city": { "type": "string" },
+        "area": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" },
+        "pricePerHour": { "type": "number" },
+        "sports": { "type": "array" },
+        "amenities": { "type": "array" },
+        "images": { "type": "array" },
+        "description": { "type": "string" },
+        "rules": { "type": "array" },
+        "size": { "type": "string" },
+        "isIndoor": { "type": "boolean" },
+        "hasParking": { "type": "boolean" },
+        "hasWashroom": { "type": "boolean" },
+        "hasCafeteria": { "type": "boolean" },
+        "hasDrinkingWater": { "type": "boolean" },
+        "hasFloodlights": { "type": "boolean" },
+        "hasChangingRoom": { "type": "boolean" },
+        "hasAC": { "type": "boolean" },
+        "isApproved": { "type": "boolean" },
+        "ownerId": { "type": "string" }
+      },
+      "required": ["id", "name", "location", "city", "area", "pricePerHour", "sports", "amenities", "images", "description", "isApproved", "ownerId"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Pitches booking records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "turfId": { "type": "string" },
+        "turfName": { "type": "string" },
+        "turfImage": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userPhone": { "type": "string" },
+        "date": { "type": "string" },
+        "timeSlot": { "type": "string" },
+        "durationHours": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "couponCodeUsed": { "type": "string" },
+        "discountApplied": { "type": "number" },
+        "qrCodeValue": { "type": "string" },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "cancelled"] },
+        "bookedAt": { "type": "string" }
+      },
+      "required": ["id", "turfId", "turfName", "turfImage", "userId", "userName", "userPhone", "date", "timeSlot", "durationHours", "totalPrice", "status", "bookedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promo campaign coupons",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPercent": { "type": "number" },
+        "description": { "type": "string" },
+        "maxDiscount": { "type": "number" },
+        "minBookingValue": { "type": "number" }
+      },
+      "required": ["code", "discountPercent", "description"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Turf pitch reviews",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "turfId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "turfId", "userName", "rating", "comment", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles collection"
+    },
+    "/turfs/{turfId}": {
+      "schema": "Turf",
+      "description": "Turfs collections"
+    },
+    "/bookings/{bookingId}": {
+      "schema": "Booking",
+      "description": "Bookings collection"
+    },
+    "/coupons/{couponCode}": {
+      "schema": "Coupon",
+      "description": "Coupons collection"
+    },
+    "/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews collection"
+    }
+  }
+}

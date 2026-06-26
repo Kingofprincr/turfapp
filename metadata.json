@@ -1,0 +1,6 @@
+{
+  "name": "TurfTime",
+  "description": "Premium pitch and turf booking application for customer bookings, owner management, and admin oversight.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
